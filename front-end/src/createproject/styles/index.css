@@ -1,0 +1,119 @@
+/* Style du formulaire CreateProject */
+.create-project-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.create-project-form h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.input-group {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.input-item {
+  display: flex;
+  flex-direction: column;
+  width: 45%;
+}
+
+.input-item label {
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.input-item input,
+.input-item textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+textarea {
+  resize: vertical;
+  height: 120px;
+}
+
+button {
+  padding: 10px;
+  background-color: rgb(198, 159, 136);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: rgb(141, 109, 160);
+}
+
+.mytasks-section {
+  background-color: #f0f0f0; /* Couleur de fond */
+  padding: 20px; /* Espacement interne */
+  border-radius: 12px; /* Coins arrondis */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Ombre légère autour de la boîte */
+  border: 1px solid #bebebe; /* Bordure subtile autour de la boîte */
+  max-width: 100%; /* Assure que la boîte occupe toute la largeur disponible */
+  overflow: hidden; /* Cache tout débordement */
+  height: 200px;
+  overflow: auto;
+}
+
+.mytasksection {
+  display: flex;
+  justify-content: space-between;
+}
+.task-input {
+  display: flex;
+  gap: 10px;
+}
+
+.task-input input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.task-input button {
+  padding: 10px;
+  background-color: rgb(173, 136, 198);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.task-list {
+  list-style-type: none;
+  padding: 0;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column; /* Aligner les tâches les unes sous les autres */
+  gap: 10px;
+}
+
+.task-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.task-list button {
+  padding: 5px 10px;
+  background-color: rgb(173, 136, 198);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}

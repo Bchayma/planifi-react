@@ -58,20 +58,33 @@
 
 const express = require('express');
 const { getProjects, saveProject, updateProject, deleteProject } = require('../controllers/planifiController');
+const { saveTask,getTasks ,updateTask} = require('../controllers/task');
+const { createUser, getUsers } = require('../controllers/user');
 
 const router = express.Router();
 
 // Récupérer tous les projets
 router.get('/projects', getProjects);
+// Récupérer tous les users
+router.get('/users', getUsers);
+// Récupérer tous les tasks
+router.get('/tasks', getTasks);
 
 // Créer un nouveau projet
 router.post('/projects', saveProject);
+// Créer un nouveau task
+router.post('/tasks', saveTask);
+// Créer un nouveau user
+router.post('/users', createUser);
 
 // Mettre à jour un projet
 router.put('/projects/:id', updateProject);
 
 // Supprimer un projet
 router.delete('/projects/:id', deleteProject);
+
+// Mettre à jour une tâche (ajout de la route PUT)
+router.put('/tasks/:id', updateTask);
 
 module.exports = router;
 

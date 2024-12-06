@@ -1,0 +1,150 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  overflow-y: auto;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column; /* Column layout for AppBar and content*/
+}
+
+/* App Container */
+.app-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Top AppBar */
+.app-bar {
+  height: 80px;
+  background-color: #ad88c6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+/* Main Content Layout */
+.app-content {
+  flex: 1;
+  display: flex; /* Row layout for Sidebar and Main Section */
+  height: calc(100% - 80px);
+  overflow: auto;
+}
+
+/* Sidebar Layout */
+.sidebar {
+  width: 250px; /* Fixed width for sidebar */
+  background-color: #f1f1f1;
+  padding: 20px;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+  height: 100%;
+  overflow-y: auto;
+  /* Add more styling to sidebar content */
+}
+
+/* Main Content Section */
+.main-content {
+  flex: 1; /* Takes the remaining space after sidebar */
+  padding: 20px;
+  overflow-y: auto; /* Allows scrolling when content overflows */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Task List */
+.task-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: 50px;
+  margin-top: 30px;
+  margin-bottom: 240px; /* Adjust this to fit the layout */
+  gap: 10px;
+  justify-content: flex-start; /* Ensures items are aligned from the start */
+  overflow-y: auto;
+}
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7); /* Fond sombre */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Aligne le contenu au sommet pour ne pas perdre la partie supérieure */
+  z-index: 9999;
+  overflow-y: auto; /* Permet le défilement si la hauteur de la modale dépasse la hauteur de la fenêtre */
+}
+
+/* Contenu de la modale */
+.modal-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 70%;
+  max-width: 800px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  position: relative;
+  max-height: 90vh; /* Limite la hauteur de la modale à 90% de la fenêtre */
+  overflow-y: auto; /* Permet le défilement vertical si le contenu devient trop long */
+  margin-top: 20px; /* Ajout d'un petit espace en haut */
+}
+
+/* Styles du bouton de fermeture */
+.b1 {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgb(13, 23, 118);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.modal-content button:hover {
+  background-color: rgb(141, 109, 160);
+}
+.create-project-btn {
+  background-color: rgb(141, 109, 160);
+}
+/* .but {
+  position: relative;
+  left: 1200px;
+  width: 3000px;
+
+} */
+.but {
+  position: relative;
+  left: 1200px;
+  /* Réduisez la largeur pour qu'elle soit plus raisonnable */
+}
+.but button {
+  width: 100px;
+  border: none;
+  border-radius: 10px;
+  background-color: #ad88c6;
+}

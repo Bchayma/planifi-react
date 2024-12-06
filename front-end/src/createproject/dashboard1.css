@@ -1,0 +1,74 @@
+/* Style de la modale
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    overflow-y: auto;
+}
+
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    width: 70%;
+    max-width: 800px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+} */
+
+/* Modale de fond */
+.mymodal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7); /* Fond sombre */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Aligne le contenu au sommet pour ne pas perdre la partie supérieure */
+  z-index: 9999;
+  overflow-y: auto; /* Permet le défilement si la hauteur de la modale dépasse la hauteur de la fenêtre */
+}
+
+/* Contenu de la modale */
+.mymodal-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 70%;
+  max-width: 800px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  position: relative;
+  max-height: 90vh; /* Limite la hauteur de la modale à 90% de la fenêtre */
+  overflow-y: auto; /* Permet le défilement vertical si le contenu devient trop long */
+  margin-top: 20px; /* Ajout d'un petit espace en haut */
+}
+
+/* Styles du bouton de fermeture */
+.b1 {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgb(22, 118, 13);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.modal-content button:hover {
+  background-color: rgb(141, 109, 160);
+}
+.create-project-btn {
+  background-color: rgb(141, 109, 160);
+}

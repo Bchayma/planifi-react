@@ -18,7 +18,7 @@ const Topbar = () => {
           position="fixed" // Fixer la Topbar en haut
           top="0" // Coller la Topbar en haut
           left="0"
-          zIndex="1000" // Placer la Topbar au-dessus des autres éléments
+          zIndex="1" // Placer la Topbar au-dessus des autres éléments
           padding="10px 20px" // Ajouter du padding pour l'espace interne
           boxSizing="border-box" // Inclure le padding dans la taille totale
         >

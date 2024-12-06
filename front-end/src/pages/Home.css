@@ -1,0 +1,66 @@
+/* src/components/home/header/Header.css */
+
+/* Existing styles for navbar, buttons, etc. */
+
+.content-section {
+  display: flex;
+  align-items: center; /* Align text and image vertically */
+  justify-content: space-between; /* Space elements evenly */
+  padding: 5rem;
+  gap: 20px; /* Space between the text and image */
+}
+
+.text-section {
+  flex: 1; /* Take up equal space */
+  font-size: 18px;
+  line-height: 1.6;
+  color: #333;
+}
+.text-section img {
+  position: relative;
+  top: 10px;
+}
+
+.image-section {
+  flex: 1; /* Take up equal space */
+}
+
+.content-section img {
+  max-width: 70%; /* Make sure the image is responsive */
+  height: auto;
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+.image-section img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.signup-button-home {
+  font-family: Arial, Helvetica, sans-serif;
+  margin-top: 10px;
+  background-color: #ad88c6; /* White background */
+  border: 0.2px solid #ad88c6; /* Purple border */
+  color: white; /* Purple text color */
+  padding: 8px 16px; /* Padding inside the button */
+  font-size: 16px; /* Font size */
+  cursor: pointer; /* Cursor pointer on hover */
+  border-radius: 8px; /* Rounded corners */
+  transition: all 0.3s ease; /* Smooth transition on hover */
+}
+
+.signup-button-home:hover {
+  background-color: white; /* Purple background on hover */
+  color: #ad88c6; /* White text color on hover */
+}
+
+h1 {
+  font-size: 2em;
+  font-family: Arial, Helvetica, sans-serif;
+}
+p {
+  font-family: Arial, Helvetica, sans-serif;
+  margin-top: -10px;
+}

@@ -1,0 +1,50 @@
+/* App Bar Container */
+
+
+
+.app-bar-container {
+    height: 80px; 
+    width: 100%; 
+    background-color: #C9B1DA; 
+    box-shadow: #c8c5c9; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+    padding: 0 20px;
+}
+
+
+.app-bar-left {
+    display: flex;
+    align-items: center; 
+}
+
+.app-full-logo {
+    height: 40px; 
+    object-fit: contain; 
+}
+
+/* App Bar Right: User Profile */
+.app-bar-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; 
+}
+
+.user-profile {
+    font-family: Arial, sans-serif;
+    color: #757575; 
+    text-align: right;
+}
+
+.user-name {
+    margin: 0;
+    font-size: 1rem; 
+    font-weight: bold;
+}
+
+.user-location {
+    margin: 0;
+    font-size: 0.9rem; 
+    color: #999;
+}

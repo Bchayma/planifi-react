@@ -1,0 +1,173 @@
+.header-container {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.profile-initials {
+  background-color: #5c92dc;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  /*border: 2px solid #AD88C6;*/
+  color: rgb(255, 255, 255);
+  font-size: 40px;
+  font-weight: bold;
+  text-transform: uppercase;
+
+  /* Flexbox to center text */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-image img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 2px solid #ad88c6;
+}
+
+.user-info {
+  margin-top: 10px;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.user-info h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #5a5a5a;
+}
+
+.user-info p {
+  margin: 2px 0;
+  font-size: 0.9rem;
+  color: #757575;
+}
+
+.contact-info {
+  margin-top: 15px;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.contact-info p {
+  margin: 5px 0;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+}
+
+.contact-info i {
+  margin-right: 8px;
+}
+
+/* Main Profile */
+.main-profile {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+/* Right Section: Edit Profile and Projects */
+.right-section {
+  display: flex;
+  gap: 10px; /* Space between sections */
+  margin-top: 20px;
+}
+
+.projects {
+  flex: 1; /* Equal width for both sections */
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* html,
+body {
+  height: 100%;
+  width: 100%;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  overflow: hidden; 
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column; 
+} */
+
+/* App Container */
+.app-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main Content Layout */
+.app-content {
+  flex: 1; /* Takes remaining height after AppBar */
+  display: flex; /* Flex row layout for Sidebar and Main Section */
+  height: calc(100% - 80px); /* Subtract AppBar height */
+  overflow-y: auto; /* Prevent unwanted overflow */
+}
+
+/* Main Section */
+.main-section {
+  flex: 1; /* Takes the remaining space beside Sidebar */
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background-color: #f7f3f9;
+  overflow-y: auto; /* Enable vertical scrolling if needed */
+  /* position: relative;
+  left: 70px; */
+}
+
+/* Main Profile */
+.main-profile {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+/* Right Section: Edit Profile and Projects */
+.right-section {
+  display: flex;
+  gap: 10px; /* Space between sections */
+  margin-top: 20px;
+}
+
+.edit-profile,
+.projects {
+  flex: 1; /* Equal width for both sections */
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}

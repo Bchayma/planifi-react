@@ -1,0 +1,142 @@
+/* Styling for the Task Card */
+.task-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  width: 255px;
+  padding: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-right: 40px;
+  position: relative;
+  height: 205px;
+  overflow: auto; /* Prevent overflow if content exceeds */
+  transition: all 0.3s ease;
+}
+
+.task-card:hover {
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-3px);
+}
+
+/* Header styling */
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: -16px -16px 8px -16px; /* Align to the edges of the card */
+  padding: 16px;
+  background-color: #c9b1da;
+  border-radius: 20px 20px 0 0;
+}
+
+.task-title {
+  font-size: 1.2rem;
+  color: #333;
+  margin: 0;
+  font-weight: bold;
+}
+
+.task-due-date {
+  padding-right: 15px;
+  font-size: 0.9rem;
+  color: #272727;
+  font-style: italic;
+}
+
+/* Task Description */
+.task-description {
+  font-size: 14px;
+  color: #555;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap; /* Ensure it stays on one line */
+}
+
+.task-description span {
+  color: #007bff;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.task-project {
+  font-size: 0.9rem;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+.task-deadline {
+  font-size: 0.9rem;
+  color: #444;
+  margin-bottom: 15px;
+}
+
+/* Status Styles */
+.task-status {
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  margin-top: 10px;
+  color: black; /* Ensure "Status" text remains black */
+}
+
+.task-status span:first-child {
+  margin-right: 8px; /* Add spacing between "Status:" and status value */
+}
+
+.task-status .status-completed {
+  color: green;
+  font-weight: bold;
+}
+
+.task-status .status-to-do {
+  color: red;
+  font-weight: bold;
+}
+
+/* Remove button */
+.task-remove-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: transparent;
+  border: none;
+  color: #999;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.task-remove-btn:hover {
+  color: #ff4d4d;
+}
+
+/* Tooltip for truncated description on hover */
+.task-description:hover {
+  overflow: visible;
+  white-space: normal;
+  background-color: #f9f9f9; /* Optional hover effect */
+}
+
+/* Popup style for full description */
+.task-popup {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 500px; /* Customize popup width */
+  max-width: 90%;
+  margin: 0 auto;
+  z-index: 1000;
+}
+
+.task-popup .close-popup-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.5rem;
+  color: #333;
+  background: none;
+  border: none;
+  cursor: pointer;
+}

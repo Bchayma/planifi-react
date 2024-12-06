@@ -1,0 +1,54 @@
+/* Sidebar Container */
+.sidebar-container {
+  width: 250px;
+  height: 100%;
+  background-color: #fff;
+  padding: 20px;
+  box-shadow: 4px 4px 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Sidebar Links */
+.sidebar-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+.sidebar-links li {
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  font-family: Arial, sans-serif;
+  margin: 10px 0;
+  cursor: pointer;
+  color: #5a5a5a;
+  padding: 10px 15px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.sidebar-links a {
+  text-decoration: none; /* Aucun soulignement */
+  color: inherit; /* Assurez-vous que la couleur est héritée */
+}
+.sidebar-links .icon {
+  font-size: 1.5rem;
+  margin-right: 15px;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+/* Hover  */
+.sidebar-links li:hover {
+  background-color: #c9b1da;
+  color: #ffffff;
+}
+
+.sidebar-links .active {
+  background-color: #7f56a4;
+  color: #ffffff;
+  padding: 15px 20px;
+  border-radius: 8px;
+}
