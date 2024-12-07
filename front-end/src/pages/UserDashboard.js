@@ -5,6 +5,7 @@ import Sidebar from "../components/Sidebar";
 import TaskDetailsPopup from "../components/TaskDetailsPopup"; // New popup component
 import "./UserDashboard.css";
 import axios from '../utils/HandleApi';
+import CreateNewTask from "../createproject/createnewtask";
 
 const UserDashboard = () => {
   const [tasks, setTasks] = useState([]);
@@ -18,6 +19,16 @@ const UserDashboard = () => {
   //   { id: 4, title: "Task 4", description: "Update API documentation", project: "Project D", status: "to do", dueDate: "2024-11-28" },
   //   { id: 5, title: "Task 5", description: "Testing the app", project: "Project E", status: "to do", dueDate: "2024-11-29" },
   // ]);
+  const [isCreateProjectOpen1, setIsCreateProjectOpen1] = useState(false); // État pour contrôler l'ouverture du popup
+
+  const openCreateProjectModal1 = () => {
+    setIsCreateProjectOpen1(true); // Ouvrir le modal
+  };
+
+  const closeCreateProjectModal1 = () => {
+    setIsCreateProjectOpen1(false); // Fermer le modal
+  };
+
   const fetchTasks = async () => {
     try {
       const response = await axios.get('/tasks');
@@ -121,6 +132,18 @@ const UserDashboard = () => {
       <AppBar />
       <div className="app-content">
         <Sidebar />
+        <div className="but">
+        <button onClick={openCreateProjectModal1}>Créer une tache</button>
+
+{/* Afficher CreateProject en modal si isCreateProjectOpen est vrai */}
+{isCreateProjectOpen1 && (
+  <div className="mymodal" onClick={closeCreateProjectModal1}>
+    <div className="mymodal-content" onClick={(e) => e.stopPropagation()}>
+    <CreateNewTask closeModal={closeCreateProjectModal1} />
+      <button className="b1" onClick={closeCreateProjectModal1}>Fermer</button>
+    </div>
+  </div>
+)}</div>
         <div className="task-list1">
           {tasks.map((task) => (
             <TaskCard

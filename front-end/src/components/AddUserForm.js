@@ -20,7 +20,7 @@ const AddUserForm = ({ onUserAdded }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     axios
-      .post("http://localhost:5000/save_user", formData)
+      .post("/save_user", formData)
       .then((response) => {
         onUserAdded(response.data);
         setFormData({

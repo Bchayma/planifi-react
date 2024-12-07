@@ -59,19 +59,19 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="dashboard">
-      <div className="app-container">
+    <div className="dashboard1">
+      <div className="app-container1">
         {/* AppBar */}
         <AppBar />
       </div>
-      <main className="dashboard-main">
+      <main className="dashboard-main1">
         <div className="app-content">
           {/* Sidebar */}
           <Sidebar />
 
           {/* Main Section */}
         </div>
-        <section className="content">
+        <section className="content3">
           {stats ? (
             <div className="project-stats">
               <h2>Project Statistics</h2>

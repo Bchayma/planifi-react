@@ -26,7 +26,18 @@ exports.createUser = async (req, res) => {
     res.status(400).json({ message: error.message });
   }
 };
+module.exports.saveUser = async (req, res) => {
+  const { fname, lname, email, password, phone, role } = req.body;
 
+  try {
+      const newUser = await UserModel.create({ fname, lname, email, password, phone, role });
+      console.log("User added successfully:", newUser);
+      res.status(201).send(newUser);
+  } catch (error) {
+      console.error("Error saving user:", error);
+      res.status(400).send({ message: "Error saving user", error: error.message || error });
+  }
+};
 // Récupérer tous les utilisateurs
 exports.getUsers = async (req, res) => {
   try {
@@ -81,5 +92,18 @@ exports.deleteUser = async (req, res) => {
     res.status(200).json({ message: 'Utilisateur supprimé avec succès' });
   } catch (error) {
     res.status(500).json({ message: error.message });
+  }
+};
+exports.getUserById = async (req, res) => {
+  const userId = req.params.id; // Get user ID from the URL parameter
+  try {
+    const user = await User.findById(userId); // Find the user by ID
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    res.json(user); // Return the user data
+  } catch (error) {
+    console.error('Error fetching user:', error);
+    res.status(500).json({ error: "Failed to fetch user" });
   }
 };

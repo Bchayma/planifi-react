@@ -57,10 +57,10 @@
 // module.exports = router;
 
 const express = require('express');
-const { getProjects, saveProject, updateProject, deleteProject } = require('../controllers/planifiController');
+const { getProjects, saveProject, updateProject, deleteProject,getprojectbymemberid, signIn} = require('../controllers/planifiController');
 const { saveTask,getTasks ,updateTask} = require('../controllers/task');
-const { createUser, getUsers } = require('../controllers/user');
-
+const { createUser, getUsers,saveUser,updateUser,deleteUser ,getUserById} = require('../controllers/user');
+const Project = require('../models/project');
 const router = express.Router();
 
 // Récupérer tous les projets
@@ -74,8 +74,8 @@ router.get('/tasks', getTasks);
 router.post('/projects', saveProject);
 // Créer un nouveau task
 router.post('/tasks', saveTask);
-// Créer un nouveau user
-router.post('/users', createUser);
+// Create a new user
+router.post('/save_user', saveUser);
 
 // Mettre à jour un projet
 router.put('/projects/:id', updateProject);
@@ -85,6 +85,58 @@ router.delete('/projects/:id', deleteProject);
 
 // Mettre à jour une tâche (ajout de la route PUT)
 router.put('/tasks/:id', updateTask);
+// Update a user (identified by email)
+router.put('/update_user/:email', updateUser);
 
+// Delete a user (identified by email)
+router.delete('/delete_user/:email', deleteUser);
+// router.get("/:id", userController.getUserById); // Get a single user by ID
+
+router.get('/project-statistics', async (req, res) => {
+    try {
+      const projects = await Project.find(); // Fetch all projects
+  
+      // Calculate statistics
+      const totalProjects = projects.length;
+      const totalProgress = projects.reduce((acc, project) => acc + project.progress, 0);
+      const averageProgress = totalProjects ? (totalProgress / totalProjects) : 0;
+      const completedProjects = projects.filter(project => project.progress === 100).length;
+      const ongoingProjects = totalProjects - completedProjects;
+  
+      // Send statistics to the frontend
+      res.json({
+        totalProjects,
+        completedProjects,
+        ongoingProjects,
+        averageProgress,
+      });
+    } catch (error) {
+      res.status(500).json({ message: 'Error fetching project statistics', error: error.message });
+    }
+  });
+  //router.get('/projects/member/:memberId',getprojectbymemberid );
+  router.get('/projects/member/:memberId', async (req, res) => {
+    try {
+        const { memberId } = req.params;
+
+        // Check if the memberId is a valid ObjectId
+        if (!mongoose.Types.ObjectId.isValid(memberId)) {
+            return res.status(400).json({ message: 'ID du membre invalide.' });
+        }
+
+        // Find projects where the memberId is in the members array
+        const projects = await Project.find({
+            members: mongoose.Types.ObjectId(memberId),
+        });
+
+        // Return the filtered projects
+        res.status(200).json(projects);
+    } catch (error) {
+        console.error('Erreur lors de la récupération des projets:', error);
+        res.status(500).json({ message: 'Erreur lors de la récupération des projets' });
+    }
+});
+// Sign-In Route
+router.post('/SignIn', signIn);
 module.exports = router;
 

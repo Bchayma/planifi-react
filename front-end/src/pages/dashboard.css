@@ -137,12 +137,12 @@ body {
   width: 3000px;
 
 } */
-.but {
+.but1 {
   position: relative;
-  left: 1200px;
+  left: 1100px;
   /* Réduisez la largeur pour qu'elle soit plus raisonnable */
 }
-.but button {
+.but1 button {
   width: 100px;
   border: none;
   border-radius: 10px;

@@ -16,6 +16,13 @@ const Sidebar = () => {
                         Projects
                     </NavLink>
                     </li>
+                    <li>
+                    <NavLink to="/project-statistics" className={({ isActive }) => (isActive ? 'active' : '')}>
+                        <MdDashboard className="icon" />
+                        Projects statistics
+                    </NavLink>
+                       
+                    </li>
                     <li >
                     <NavLink to="/tasks" className={({ isActive }) => (isActive ? 'active' : '')}>
                         <FaTasks className="icon" />

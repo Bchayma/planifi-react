@@ -111,8 +111,8 @@
 //     }
 // };
 
-
-
+const bcrypt = require('bcrypt');
+const mongoose = require('mongoose');
 const ProjectModel = require('../models/project');
 const TaskModel = require('../models/task');
 const UserModel = require('../models/user');
@@ -300,5 +300,69 @@ module.exports.removeMemberFromProject = async (req, res) => {
     } catch (error) {
         console.error("Error removing member from project:", error);
         res.status(400).send({ message: "Error removing member from project", error });
+    }
+};
+module.exports.getprojectbymemberid = async (req, res) => {
+    try {
+        const { memberId } = req.params;
+
+        // Vérifier si le memberId est valide
+        if (!mongoose.Types.ObjectId.isValid(memberId)) {
+            return res.status(400).json({ message: "ID du membre invalide." });
+        }
+
+        // Convertir memberId en ObjectId pour la comparaison
+        const objectIdMember = mongoose.Types.ObjectId(memberId);
+
+        // Chercher les projets où memberId est dans le tableau members
+        const projects = await ProjectModel.find({ 
+            members: objectIdMember 
+        }).populate("members", "name email"); // Populate pour récupérer des infos des membres
+
+        console.log("Projets récupérés :", projects);
+
+        // Si aucun projet n'est trouvé
+        if (projects.length === 0) {
+            return res.status(404).json({ message: "Aucun projet trouvé pour ce membre." });
+        }
+
+        // Retourner les projets trouvés
+        res.json(projects);
+    } catch (error) {
+        console.error("Erreur lors de la récupération des projets :", error);
+        res.status(500).json({ message: "Erreur lors de la récupération des projets pour le membre" });
+    }
+};
+
+module.exports.signIn = async (req, res) => {
+    const { email, password } = req.body;
+
+    try {
+        // Check if the user exists
+        const user = await UserModel.findOne({ email });
+        if (!user) {
+            return res.status(401).json({ success: false, message: 'Invalid email or password' });
+        }
+
+        // Verify password
+        const isMatch = await bcrypt.compare(password, user.password);
+        if (!isMatch) {
+            return res.status(401).json({ success: false, message: 'Invalid email or password' });
+        }
+
+        // Generate a JWT token
+        const token = jwt.sign({ id: user._id, role: user.role }, 'secret_key', { expiresIn: '1h' });
+
+        // Respond with success and user role
+        res.status(200).json({
+            success: true,
+            message: 'Login successful',
+            role: user.role,
+            redirect: user.role === 'Admin' ? '/dashboard' : '/dashboard',
+            token,
+        });
+    } catch (error) {
+        console.error('Error during sign-in:', error);
+        res.status(500).json({ success: false, message: 'Server error', error });
     }
 };

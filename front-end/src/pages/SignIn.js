@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import "./SignINUP.css"
-import logo from "../assets/Logo_planifi.png"
+import "./SignINUP.css";
+import logo from "../assets/Logo_planifi.png";
 
 const SignIn = () => {
   const [formData, setFormData] = useState({ email: '', password: '' });
@@ -12,45 +12,37 @@ const SignIn = () => {
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
-
-  const handleLogin = async (email, password) => {
-    try {
-      const response = await axios.post('/signin', { email, password });
-
-      if (response.data.success) {
-        // Redirect based on the role
-        const redirectUrl = response.data.redirect; // Redirect URL based on user's role (admin or user)
-        if (redirectUrl) {
-          window.location.href = redirectUrl;  // Perform the redirect
-        }
-      } else {
-        // Handle error
-        setError(response.data.message);  // Set error message to display
-      }
-    } catch (error) {
-      console.error('Login error:', error);
-      setError('Login failed. Please try again.');  // Show error message
-    }
-  };
-
   // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('/signin', formData);
-      setSuccess(response.data.message);  // Show success message
-      setError('');  // Clear any previous error
+      const response = await axios.post('http://localhost:5000/SignIn', formData);
+      
 
-      // Redirect based on the role (use the redirect URL provided by the backend)
       if (response.data.success) {
-        const redirectUrl = response.data.redirect;
-        if (redirectUrl) {
-          window.location.href = redirectUrl;  // Perform the redirect to the correct dashboard
+        setSuccess(response.data.message); // Show success message
+        setError(''); // Clear any previous error
+        
+        
+        const { role, redirect, userId } = response.data; // Extract role, redirect URL, and userId
+
+        // Save userId in localStorage
+        localStorage.setItem('userId', userId);
+        // Redirect based on role
+        if (role === 'Admin') {
+          window.location.href = redirect || '/dashboard';
+        } else if (role === 'Employee') {
+          window.location.href = redirect || '/dashboard';
+        } else {
+          setError('Unknown role. Please contact support.');
         }
+      } else {
+        setError(response.data.message || 'Login failed.');
+        setSuccess('');
       }
     } catch (err) {
       setSuccess('');
-      setError(err.response?.data?.message || 'Login failed, please try again');
+      setError(err.response?.data?.message || 'Login failed. Please try again.');
     }
   };
 
@@ -88,11 +80,13 @@ const SignIn = () => {
           <div className="input-group mb-5 d-flex justify-content-between">
             <div className='form-check'>
               <input type='checkbox' className='form-check-input' />
-              <label htmlFor='formcheck' className='form-check-label text-secondary'><small>Remember me</small></label>
+              <label htmlFor='formcheck' className='form-check-label text-secondary'>
+                <small>Remember me</small>
+              </label>
             </div>
             <div className='forgot'>
               <small>
-                <a href='#'>Forgot password?</a>
+               
               </small>
             </div>
           </div>

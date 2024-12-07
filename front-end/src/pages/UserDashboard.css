@@ -27,6 +27,17 @@ body {
   display: flex;
   flex-direction: column;
 }
+.but {
+  position: relative;
+  left: 1200px;
+  /* Réduisez la largeur pour qu'elle soit plus raisonnable */
+}
+.but button {
+  width: 100px;
+  border: none;
+  border-radius: 10px;
+  background-color: #ad88c6;
+}
 
 /* Top AppBar */
 .app-bar {
